@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  VERSION: 1.0.1
+  VERSION: 1.0.2
 
 jobs:
   macos-build:
@@ -80,8 +80,17 @@ jobs:
             "dist/Flight Lab RC.app/Contents/MacOS/PicaSim" \
             "dist/Flight Lab RC.app/Contents/MacOS/Flight Lab RC-launcher"
           lipo -info "dist/Flight Lab RC.app/Contents/MacOS/PicaSim"
+      - name: Validate Apple release credentials
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          test -n "$MACOS_CERTIFICATE_BASE64"
+          test -n "$MACOS_CERTIFICATE_PASSWORD"
+          test -n "$MACOS_KEYCHAIN_PASSWORD"
+          test -n "$APPLE_ID"
+          test -n "$APPLE_APP_SPECIFIC_PASSWORD"
+          test -n "$APPLE_TEAM_ID"
       - name: Import Developer ID certificate
-        if: env.MACOS_CERTIFICATE_BASE64 != ''
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           CERTIFICATE_PATH="$RUNNER_TEMP/developer-id.p12"
           KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
@@ -104,12 +113,18 @@ jobs:
           fi
           codesign --verify --deep --strict --verbose=2 "dist/Flight Lab RC.app"
       - name: Notarize application
-        if: env.MACOS_SIGNING_IDENTITY != '' && env.APPLE_ID != '' && env.APPLE_APP_SPECIFIC_PASSWORD != '' && env.APPLE_TEAM_ID != ''
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           ditto -c -k --keepParent "dist/Flight Lab RC.app" "$RUNNER_TEMP/Flight-Lab-RC-notary.zip"
           xcrun notarytool submit "$RUNNER_TEMP/Flight-Lab-RC-notary.zip" --wait \
             --apple-id "$APPLE_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --team-id "$APPLE_TEAM_ID"
           xcrun stapler staple "dist/Flight Lab RC.app"
+      - name: Verify Apple distribution
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          codesign --verify --deep --strict --verbose=2 "dist/Flight Lab RC.app"
+          xcrun stapler validate "dist/Flight Lab RC.app"
+          spctl --assess --type execute --verbose=2 "dist/Flight Lab RC.app"
       - name: Create DMG
         run: ./macos_create_dmg.sh "dist/Flight Lab RC.app" dist
       - uses: actions/upload-artifact@v4

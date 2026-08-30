@@ -1,3 +1,7 @@
+Version 1.0.2
+- Developer ID sign and Apple-notarize the public macOS release
+- Require Apple credentials and verify Gatekeeper acceptance for release tags
+
 Version 1.0.1
 - Restore the macOS launcher executable permission after GitHub artifact transfer
 
