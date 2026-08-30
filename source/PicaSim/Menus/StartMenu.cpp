@@ -165,6 +165,11 @@ void StartMenu::Render()
     float width = winSize.x;
     float height = winSize.y;
 
+    // Derivative identity. Keep the upstream project visible because Flight
+    // Lab RC deliberately retains PicaSim's proven simulation and content.
+    UIHelpers::DrawCenteredText("FLIGHT LAB RC", 0.055f, UIHelpers::Colors::White, 1.8f);
+    UIHelpers::DrawCenteredText("Powered by PicaSim", 0.115f, UIHelpers::Colors::LightGray, 0.85f);
+
     // Exit button (top-left) - not on iPhone/Win10
 #if !defined(PICASIM_IOS) && !defined(PICASIM_WIN10)
     if (UIHelpers::DrawImageButton("exit", mExitTexture.get(),

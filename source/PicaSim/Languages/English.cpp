@@ -34,7 +34,7 @@ void InitStringsEN(const char** txt)
   txt[PS_INVERT] = "Invert";
   txt[PS_AUTO] = "Auto";
   txt[PS_GAMEPADDETECTED] = "Gamepad detected. Enable in the settings to use it.";
-  txt[PS_WHATSNEW] = "Welcome to PicaSim!";
+  txt[PS_WHATSNEW] = "Welcome to Flight Lab RC!";
   txt[PS_FREEFLY] = "Free-Fly";
   txt[PS_CHALLENGE] = "Challenge";
   txt[PS_SELECTAEROPLANE] = "Plane";
@@ -59,7 +59,7 @@ void InitStringsEN(const char** txt)
   txt[PS_DELETE] = "Delete...";
   txt[PS_ADVANCED] = "Advanced";
   txt[PS_CLEARALLSAVEDSETTINGSANDEXIT] = "Clear all saved settings and exit";
-  txt[PS_CONFIRMCLEARALLSETTINGS] = "This will clear all saved settings and exit PicaSim - are you sure?";
+  txt[PS_CONFIRMCLEARALLSETTINGS] = "This will clear all saved settings and exit Flight Lab RC - are you sure?";
   txt[PS_SIMPLE] = "Simple";
   txt[PS_FILENAME] = "Filename:";
   txt[PS_LANGUAGESETTINGS] = "Language settings";
@@ -826,4 +826,3 @@ void InitStringsEN(const char** txt)
   txt[PS_NOFILESFOUND] = "No files found";
   txt[PS_FAILEDTOLOADENVIRONMENT] = "Failed to load environment - please load one of the scenery presets and try again";
 }
-

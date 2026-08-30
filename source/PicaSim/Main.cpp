@@ -221,7 +221,7 @@ int main(int argc, char* argv[])
 
     // Create SDL window and OpenGL context
     TRACE_FILE_IF(ONCE_1) TRACE("Creating SDL window and GL context");
-    if (!window.Init(1280, 720, "PicaSim", false, msaaSamples))
+    if (!window.Init(1280, 720, "Flight Lab RC", false, msaaSamples))
     {
         TRACE_FILE_IF(ONCE_1) TRACE("Window initialization failed, aborting");
         gWindow = nullptr;

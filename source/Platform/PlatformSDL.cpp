@@ -398,7 +398,10 @@ std::string FileSystem::GetBasePath()
 
 std::string FileSystem::GetPrefPath()
 {
-    char* path = SDL_GetPrefPath("Rowlhouse", "PicaSim");
+    // Keep Flight Lab RC preferences separate from stock PicaSim. This lets a
+    // user evaluate or update either application without one overwriting the
+    // other's controller calibration and saved aircraft choices.
+    char* path = SDL_GetPrefPath("Altitude Unknown", "Flight Lab RC");
     if (path)
     {
         std::string result = path;

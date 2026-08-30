@@ -2596,6 +2596,17 @@ JoystickSettings::JoystickSettings() :
     for (size_t i = 0 ; i != JOYSTICK_NUM_CONTROLS ; ++i)
         mJoystickAButtonOverrides[i] = JoystickButtonOverride(JoystickButtonOverride::CONTROL_BUTTON_NONE);
 
+#if defined(PICASIM_MACOS)
+    // Aviation Walach Tx2 BLE HID layout, validated on macOS:
+    // X/Y/Z/Rz = roll/pitch/yaw/throttle. Yaw is reversed to match the
+    // transmitter, and a small dead zone absorbs normal centred-stick noise.
+    mEnableJoystick = true;
+    mJoystickAnalogueOverrides[JOYSTICK_0] = JoystickAnalogueOverride(ControllerSettings::CONTROLLER_STICK_ROLL, 1.0f, 0.02f);
+    mJoystickAnalogueOverrides[JOYSTICK_1] = JoystickAnalogueOverride(ControllerSettings::CONTROLLER_STICK_PITCH, 1.0f, 0.02f);
+    mJoystickAnalogueOverrides[JOYSTICK_2] = JoystickAnalogueOverride(ControllerSettings::CONTROLLER_STICK_YAW, -1.0f, 0.02f);
+    mJoystickAnalogueOverrides[JOYSTICK_3] = JoystickAnalogueOverride(ControllerSettings::CONTROLLER_STICK_SPEED, 1.0f, 0.0f);
+#endif
+
     if (Platform::GetPlatformID() == Platform::PlatformID::Windows)
     {
         LoadFromFile("SystemSettings/Joystick/Win10-XBox360.xml", true);
@@ -2915,6 +2926,5 @@ int ReadMSAASamplesFromSettings(const char* filename)
     }
     return msaaSamples;
 }
-
 
 
