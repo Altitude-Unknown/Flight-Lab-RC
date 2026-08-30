@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create a PicaSim AppImage
+# Create a Flight Lab RC AppImage
 # Usage: ./linux_create_appimage.sh <build_dir> [output_dir]
 #
 # Example:
@@ -30,7 +30,7 @@ VERSION="1.0.0"
 if [ -f "$SCRIPT_DIR/VERSIONS.txt" ]; then
     VERSION=$(head -1 "$SCRIPT_DIR/VERSIONS.txt" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+' || echo "1.0.0")
 fi
-echo "PicaSim version: $VERSION"
+echo "Flight Lab RC version: $VERSION"
 echo "Architecture: $ARCH ($APPIMAGE_ARCH)"
 
 # Verify binary exists
@@ -59,7 +59,7 @@ fi
 APPDIR="$BUILD_DIR/AppDir"
 rm -rf "$APPDIR"
 mkdir -p "$APPDIR/usr/bin"
-mkdir -p "$APPDIR/usr/share/picasim"
+mkdir -p "$APPDIR/usr/share/flight-lab-rc"
 mkdir -p "$APPDIR/usr/share/icons/hicolor/256x256/apps"
 
 # Copy binary
@@ -69,22 +69,22 @@ chmod +x "$APPDIR/usr/bin/PicaSim"
 # Copy data directory (excluding user data and large unnecessary files)
 echo "Copying data directory..."
 rsync -a --exclude='UserData/' --exclude='UserSettings/' \
-    "$SCRIPT_DIR/data/" "$APPDIR/usr/share/picasim/data/"
+    "$SCRIPT_DIR/data/" "$APPDIR/usr/share/flight-lab-rc/data/"
 
 # Copy icon
 if [ -f "$SCRIPT_DIR/resources/IconFull.png" ]; then
-    cp "$SCRIPT_DIR/resources/IconFull.png" "$APPDIR/PicaSim.png"
-    cp "$SCRIPT_DIR/resources/IconFull.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/PicaSim.png"
+    cp "$SCRIPT_DIR/resources/IconFull.png" "$APPDIR/Flight-Lab-RC.png"
+    cp "$SCRIPT_DIR/resources/IconFull.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/Flight-Lab-RC.png"
 fi
 
 # Create .desktop file
-cat > "$APPDIR/PicaSim.desktop" << 'EOF'
+cat > "$APPDIR/Flight-Lab-RC.desktop" << 'EOF'
 [Desktop Entry]
 Type=Application
-Name=PicaSim
-Comment=R/C Flight Simulator
+Name=Flight Lab RC
+Comment=Noncommercial R/C flight simulator powered by PicaSim
 Exec=AppRun
-Icon=PicaSim
+Icon=Flight-Lab-RC
 Categories=Game;Simulation;
 Terminal=false
 EOF
@@ -93,18 +93,19 @@ EOF
 cat > "$APPDIR/AppRun" << 'APPRUN'
 #!/bin/bash
 HERE="$(dirname "$(readlink -f "$0")")"
-cd "$HERE/usr/share/picasim/data"
+cd "$HERE/usr/share/flight-lab-rc/data"
 exec "$HERE/usr/bin/PicaSim" "$@"
 APPRUN
 chmod +x "$APPDIR/AppRun"
 
 # Copy VERSION info
-cp "$SCRIPT_DIR/VERSIONS.txt" "$APPDIR/usr/share/picasim/data/VERSIONS.txt" 2>/dev/null || true
-cp "$SCRIPT_DIR/LICENSE.txt" "$APPDIR/usr/share/picasim/" 2>/dev/null || true
+cp "$SCRIPT_DIR/VERSIONS.txt" "$APPDIR/usr/share/flight-lab-rc/data/VERSIONS.txt" 2>/dev/null || true
+cp "$SCRIPT_DIR/LICENSE.txt" "$APPDIR/usr/share/flight-lab-rc/" 2>/dev/null || true
+cp "$SCRIPT_DIR/FLIGHT_LAB.md" "$APPDIR/usr/share/flight-lab-rc/" 2>/dev/null || true
 
 # Create AppImage
 mkdir -p "$OUTPUT_DIR"
-APPIMAGE_NAME="PicaSim-${VERSION}-${APPIMAGE_ARCH}.AppImage"
+APPIMAGE_NAME="Flight-Lab-RC-Raspberry-Pi-${VERSION}-${APPIMAGE_ARCH}.AppImage"
 echo "Creating AppImage: $APPIMAGE_NAME"
 
 export ARCH="$APPIMAGE_ARCH"

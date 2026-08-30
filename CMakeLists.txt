@@ -594,6 +594,7 @@ if(NOT ANDROID AND NOT IOS)
     # Install LICENSE and VERSIONS files
     install(FILES
         ${CMAKE_SOURCE_DIR}/LICENSE.txt
+        ${CMAKE_SOURCE_DIR}/FLIGHT_LAB.md
         ${CMAKE_SOURCE_DIR}/VERSIONS.txt
         DESTINATION .
     )

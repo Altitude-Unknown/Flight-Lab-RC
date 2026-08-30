@@ -9,7 +9,7 @@ OUTPUT_DIR="${2:-.}"
 
 if [ -z "$APP_BUNDLE" ] || [ ! -d "$APP_BUNDLE" ]; then
     echo "Usage: $0 <app_bundle> [output_dir]"
-    echo "Example: $0 dist/PicaSim.app dist"
+    echo "Example: $0 'dist/Flight Lab RC.app' dist"
     exit 1
 fi
 
@@ -21,18 +21,19 @@ if [ -f "VERSIONS.txt" ]; then
     VERSION=$(grep -o "Version [0-9.]*" VERSIONS.txt | head -1 | cut -d' ' -f2 || echo "1.0.0")
 fi
 
-APP_NAME="PicaSim"
-DMG_FILE="$OUTPUT_DIR/PicaSim-${VERSION}.dmg"
-TEMP_DIR=$(mktemp -d /tmp/picasim_dmg.XXXXXX)
+APP_NAME="Flight Lab RC"
+DMG_FILE="$OUTPUT_DIR/Flight-Lab-RC-macOS-${VERSION}.dmg"
+TEMP_DIR=$(mktemp -d /tmp/flight_lab_rc_dmg.XXXXXX)
 
-# Best-effort detach any mounted PicaSim volume and clear stale DMG
-hdiutil info | awk '/PicaSim/{print $1}' | xargs -I{} hdiutil detach {} 2>/dev/null || true
+# Best-effort detach any mounted Flight Lab RC volume and clear stale DMG
+hdiutil info | awk '/Flight Lab RC/{print $1}' | xargs -I{} hdiutil detach {} 2>/dev/null || true
 [ -f "$DMG_FILE" ] && rm -f "$DMG_FILE"
 
-echo "Creating DMG for PicaSim v$VERSION..."
+echo "Creating DMG for Flight Lab RC v$VERSION..."
 cp -r "$APP_BUNDLE" "$TEMP_DIR/"
 [ -f "LICENSE.txt" ] && cp LICENSE.txt "$TEMP_DIR/" || true
 [ -f "README.md" ] && cp README.md "$TEMP_DIR/" || true
+[ -f "FLIGHT_LAB.md" ] && cp FLIGHT_LAB.md "$TEMP_DIR/" || true
 ln -s /Applications "$TEMP_DIR/Applications"
 
 hdiutil create -volname "$APP_NAME" \
