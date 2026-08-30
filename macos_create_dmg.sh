@@ -16,9 +16,9 @@ fi
 mkdir -p "$OUTPUT_DIR"
 
 # Extract version from VERSIONS.txt if it exists
-VERSION="1.0.0"
+VERSION="1.0.1"
 if [ -f "VERSIONS.txt" ]; then
-    VERSION=$(grep -o "Version [0-9.]*" VERSIONS.txt | head -1 | cut -d' ' -f2 || echo "1.0.0")
+    VERSION=$(grep -o "Version [0-9.]*" VERSIONS.txt | head -1 | cut -d' ' -f2 || echo "1.0.1")
 fi
 
 APP_NAME="Flight Lab RC"

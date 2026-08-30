@@ -1,7 +1,7 @@
 # PicaSim CMake Build System
 # Migrating from Marmalade SDK to SDL2 + OpenGL
 cmake_minimum_required(VERSION 3.20)
-project(PicaSim VERSION 1.0.0 LANGUAGES CXX C)
+project(PicaSim VERSION 1.0.1 LANGUAGES CXX C)
 
 # Read version from VERSIONS.txt (single source of truth for version number)
 # Mark as configure dependency so CMake reconfigures when version changes
@@ -12,10 +12,10 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/VERSIONS.txt)
     if(CMAKE_MATCH_1)
         set(PICASIM_VERSION ${CMAKE_MATCH_1})
     else()
-        set(PICASIM_VERSION "1.0.0")
+        set(PICASIM_VERSION "1.0.1")
     endif()
 else()
-    set(PICASIM_VERSION "1.0.0")
+    set(PICASIM_VERSION "1.0.1")
 endif()
 # Create versioned directory name
 set(PICASIM_VERSION_DIR "PicaSim-${PICASIM_VERSION}")
