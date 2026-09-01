@@ -199,7 +199,7 @@ jobs:
             Flight Lab RC is a free, noncommercial RC flight simulator powered by PicaSim.
 
             This first release includes native packages for macOS, Windows x64, and
-            64-bit Raspberry Pi OS, plus built-in Aviation Walach Tx2 controller defaults.
+            64-bit Raspberry Pi OS, plus built-in Altitude Unknown RC Tx controller defaults.
 
             PicaSim was created by Danny Chapman and contributors. See the included
             LICENSE.txt and FLIGHT_LAB.md files for terms and attribution.

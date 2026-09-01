@@ -2597,7 +2597,7 @@ JoystickSettings::JoystickSettings() :
         mJoystickAButtonOverrides[i] = JoystickButtonOverride(JoystickButtonOverride::CONTROL_BUTTON_NONE);
 
 #if defined(PICASIM_MACOS)
-    // Aviation Walach Tx2 BLE HID layout, validated on macOS:
+    // Altitude Unknown RC Tx BLE HID layout, validated on macOS:
     // X/Y/Z/Rz = roll/pitch/yaw/throttle. Yaw is reversed to match the
     // transmitter, and a small dead zone absorbs normal centred-stick noise.
     mEnableJoystick = true;
@@ -2926,5 +2926,4 @@ int ReadMSAASamplesFromSettings(const char* filename)
     }
     return msaaSamples;
 }
-
 

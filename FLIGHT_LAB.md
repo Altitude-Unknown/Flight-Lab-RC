@@ -1,7 +1,7 @@
 # Flight Lab RC
 
 Flight Lab RC is a noncommercial derivative of PicaSim for use with the
-Aviation Walach Tx2 Bluetooth RC transmitter.
+Altitude Unknown RC Bluetooth transmitter.
 
 The aircraft, scenery, simulation engine, and most of the application are
 PicaSim, created by Danny Chapman and contributors. The upstream source is at
@@ -12,7 +12,7 @@ Flight Lab-specific changes are intentionally small so that the proven PicaSim
 flight models remain untouched:
 
 - separate macOS preferences under `Altitude Unknown/Flight Lab RC`;
-- Walach Tx2 four-axis defaults and a loadable controller preset;
+- Altitude Unknown RC Tx four-axis defaults and a loadable controller preset;
 - Flight Lab RC window and start-screen identity; and
 - a Flight Lab RC macOS application bundle.
 

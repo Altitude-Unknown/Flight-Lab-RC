@@ -26,7 +26,7 @@ chmod +x Flight-Lab-RC-Raspberry-Pi-*.AppImage
 ./Flight-Lab-RC-Raspberry-Pi-*.AppImage
 ```
 
-## Aviation Walach Tx2
+## Altitude Unknown RC Transmitter
 
 Connect the transmitter before launching Flight Lab RC. On macOS, the validated
 default HID layout is applied automatically:
@@ -39,7 +39,7 @@ default HID layout is applied automatically:
 | 3 | Throttle |
 
 The same mapping is available from **Settings → Joystick → Load** as
-`Aviation Walach Tx2`. Other SDL-compatible transmitters and gamepads can be
+`Altitude Unknown RC Tx`. Other SDL-compatible transmitters and gamepads can be
 mapped in the same Joystick screen.
 
 ## Building

@@ -8,7 +8,7 @@ Version 1.0.1
 Version 1.0.0
 - First Flight Lab RC release, based on PicaSim 1.4.0
 - Native macOS, Windows x64, and Raspberry Pi ARM64 packages
-- Aviation Walach Tx2 Bluetooth controller defaults and preset
+- Altitude Unknown RC Tx Bluetooth controller defaults and preset
 - Separate Flight Lab RC preferences and noncommercial distribution identity
 
 Version 1.4.0
