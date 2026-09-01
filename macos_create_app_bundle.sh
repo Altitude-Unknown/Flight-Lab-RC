@@ -20,9 +20,9 @@ OUTPUT_DIR="${2:-dist}"
 mkdir -p "$OUTPUT_DIR"
 
 # Determine version from VERSIONS.txt if present
-VERSION="1.0.2"
+VERSION="1.0.4"
 if [ -f "$SOURCE_DIR/VERSIONS.txt" ]; then
-    VERSION=$(grep -oE 'Version [0-9.]+' "$SOURCE_DIR/VERSIONS.txt" | head -1 | sed 's/Version //' || echo "1.0.2")
+    VERSION=$(grep -oE 'Version [0-9.]+' "$SOURCE_DIR/VERSIONS.txt" | head -1 | sed 's/Version //' || echo "1.0.4")
 fi
 
 APP_NAME="Flight Lab RC"

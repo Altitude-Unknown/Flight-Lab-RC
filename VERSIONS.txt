@@ -1,3 +1,10 @@
+Version 1.0.4
+- Complete Altitude Unknown visual and controller branding
+- Supersede v1.0.3, whose download filenames retained the prior version label
+
+Version 1.0.3
+- Apply Altitude Unknown branding while preserving PicaSim attribution
+
 Version 1.0.2
 - Developer ID sign and Apple-notarize the public macOS release
 - Require Apple credentials and verify Gatekeeper acceptance for release tags
