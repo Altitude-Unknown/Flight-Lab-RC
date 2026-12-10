@@ -1,3 +1,6 @@
+Version 1.0.5
+- New magenta SIM app icon, part of the color-coded Altitude Unknown app icon set
+
 Version 1.0.4
 - Complete Altitude Unknown visual and controller branding
 - Supersede v1.0.3, whose download filenames retained the prior version label
