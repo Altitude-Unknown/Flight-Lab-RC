@@ -72,9 +72,9 @@ rsync -a --exclude='UserData/' --exclude='UserSettings/' \
     "$SCRIPT_DIR/data/" "$APPDIR/usr/share/flight-lab-rc/data/"
 
 # Copy icon
-if [ -f "$SCRIPT_DIR/resources/IconFull.png" ]; then
-    cp "$SCRIPT_DIR/resources/IconFull.png" "$APPDIR/Flight-Lab-RC.png"
-    cp "$SCRIPT_DIR/resources/IconFull.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/Flight-Lab-RC.png"
+if [ -f "$SCRIPT_DIR/resources/FlightLabRCIcon.png" ]; then
+    cp "$SCRIPT_DIR/resources/FlightLabRCIcon.png" "$APPDIR/Flight-Lab-RC.png"
+    cp "$SCRIPT_DIR/resources/FlightLabRCIcon.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/Flight-Lab-RC.png"
 fi
 
 # Create .desktop file
